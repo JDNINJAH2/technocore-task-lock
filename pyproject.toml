@@ -1,0 +1,23 @@
+[project]
+name = "technocore-task-lock"
+version = "0.1.0"
+description = "A tiny CLI for claiming Technocore tasks with conditional KV writes"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Technocore Task Lock contributors" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+technocore-task-lock = "task_lock:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["task_lock"]
