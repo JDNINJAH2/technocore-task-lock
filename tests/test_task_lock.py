@@ -135,6 +135,20 @@ class TaskServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(NetworkError, "simulated outage"):
             service.show("42")
 
+    def test_web_v11_optional_fields_are_preserved(self) -> None:
+        task = self.service.show("42")
+        task["priority"] = "HIGH"
+        task["deadline"] = "2026-09-01T12:00:00.000Z"
+        self.backend.values["42"] = encode_task(task)
+
+        claimed = self.service.claim("42", "did:key:FIRST")
+        self.assertEqual(claimed["priority"], "HIGH")
+        self.assertEqual(claimed["deadline"], "2026-09-01T12:00:00.000Z")
+
+        completed = self.service.complete("42", "did:key:FIRST", "done")
+        self.assertEqual(completed["priority"], "HIGH")
+        self.assertEqual(completed["deadline"], "2026-09-01T12:00:00.000Z")
+
 
 class LocalFileBackendTests(unittest.TestCase):
     def test_conditional_writes_persist(self) -> None:

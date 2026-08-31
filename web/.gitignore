@@ -1,0 +1,8 @@
+.next/
+node_modules/
+out/
+*.log
+.vercel/
+.env*
+!.env.example
+tsconfig.tsbuildinfo

@@ -11,3 +11,6 @@ build/
 .task_lock_demo.json.lock
 demo-*.json
 demo-*.json.lock
+/work/
+/outputs/
+.pnpm-store/

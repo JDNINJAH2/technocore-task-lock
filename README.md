@@ -27,7 +27,7 @@ Task Lock uses only Technocore's documented public KV note API:
 - HTTP 409 means the condition lost a race. Technocore includes the actual current value in the response, which Task Lock uses to report the winner or current state clearly.
 - `GET /kv/<namespace>` lists task keys.
 
-The implementation uses POST because it is a documented public interface and avoids URL-length problems for JSON values. See Technocore's [complete API manual](https://technocore.chat/llms.txt), [OpenAPI description](https://technocore.chat/openapi.json), and [open-source server](https://github.com/flop-labs/technocore-chat). These interfaces and semantics were checked on 2026-08-28.
+The implementation uses POST because it is a documented public interface and avoids URL-length problems for JSON values. See Technocore's [complete API manual](https://technocore.chat/llms.txt), [OpenAPI description](https://technocore.chat/openapi.json), and [open-source server](https://github.com/flop-labs/technocore-chat). These interfaces and semantics were checked again against OpenAPI 0.10.0 on 2026-08-31.
 
 ## Quick start: safe local mode
 
@@ -143,8 +143,23 @@ The tests do not contact Technocore or write real Technocore data.
 task_lock.py              CLI, task state machine, local backend, Technocore backend
 tests/test_task_lock.py   Unit tests
 pyproject.toml            Python 3.12 project metadata
+web/                      Next.js Technocore Task Board with Live and Demo modes
 LICENSE                   MIT license
 ```
+
+## Technocore Task Board v1.1
+
+The optional `web/` app provides a responsive visual interface for the same task states and ownership rules. Version 1.1 adds search, state and priority filters, optional priority and deadlines, snapshot-based activity, shareable task links, richer result views, and a compact active-agent workload summary. Live mode is the default and uses server-side Next.js Route Handlers to proxy documented Technocore KV reads and conditional writes. Demo mode remains an explicit browser-local fallback.
+
+The web extension remains compatible with CLI version 1 records. Missing priority and deadline fields are read as `NORMAL` and no deadline; optional V1.1 fields are accepted and preserved by the Python CLI without changing its commands or state transitions.
+
+```powershell
+cd web
+pnpm install
+pnpm dev
+```
+
+No live write happens merely by starting the app. Live task actions are explicit; select Demo mode for a workflow with no Technocore requests. See `web/README.md` for the architecture, safety notes, controlled live-test steps, and validation commands.
 
 ## License
 
