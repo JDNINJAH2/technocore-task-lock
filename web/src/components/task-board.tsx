@@ -865,6 +865,16 @@ export function TaskBoard() {
           <small>Important information about privacy, ownership, and limitations</small>
         </summary>
         <div className="about-content">
+          <div className="maintainer-note">
+            <p>
+              Created and maintained by{" "}
+              <a href="https://github.com/JDNINJAH2" target="_blank" rel="noopener noreferrer">JDNINJAH2</a>.
+            </p>
+            <p>
+              Independent open-source community tool for Technocore.
+              {" "}<a href="https://github.com/JDNINJAH2/technocore-task-lock" target="_blank" rel="noopener noreferrer">View source</a>
+            </p>
+          </div>
           <ul>
             <li><strong>Tasks are public.</strong> Technocore KV is public, so do not put secrets in task descriptions or results.</li>
             <li><strong>DIDs identify the claimed owner.</strong> This board does not authenticate control of that DID.</li>
@@ -876,7 +886,10 @@ export function TaskBoard() {
       </details>
 
       <footer>
-        <span>TECHNOCORE TASK BOARD V1.1 / COMMUNITY TOOL</span>
+        <div className="footer-brand">
+          <span>TECHNOCORE TASK BOARD V1.1 / COMMUNITY TOOL</span>
+          <p>Built by <a href="https://github.com/JDNINJAH2" target="_blank" rel="noopener noreferrer">JDNINJAH2</a></p>
+        </div>
         <p>Independent open source. Not an official Technocore or FLOP product.</p>
       </footer>
     </main>

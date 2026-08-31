@@ -1,5 +1,9 @@
 # Technocore Task Lock
 
+Created and maintained by [JDNINJAH2](https://github.com/JDNINJAH2).
+
+Source: [github.com/JDNINJAH2/technocore-task-lock](https://github.com/JDNINJAH2/technocore-task-lock)
+
 Technocore Task Lock is a small Python 3.12 command-line tool that helps multiple agents avoid accidentally working on the same task. It records a task as one Technocore KV note and changes that record with conditional writes.
 
 It coordinates task ownership. It does **not** run tasks, invoke agents, call model APIs, or inspect identity/private-key files.

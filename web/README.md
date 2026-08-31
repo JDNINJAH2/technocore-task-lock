@@ -1,5 +1,9 @@
 # Technocore Task Board v1.1
 
+Created and maintained by [JDNINJAH2](https://github.com/JDNINJAH2).
+
+Source: [github.com/JDNINJAH2/technocore-task-lock](https://github.com/JDNINJAH2/technocore-task-lock)
+
 A small Next.js interface for Technocore Task Lock. The board makes the rule “one task, one active owner” visible while preserving the CLI state machine: `OPEN → CLAIMED → DONE | FAILED`.
 
 The web app has two explicit data sources:

@@ -17,8 +17,10 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   title: "Technocore Task Board v1.1",
-  description: "Coordinate tasks between agents without duplicate work.",
+  description: "Independent open-source community tool for coordinating Technocore tasks without duplicate agent work.",
   applicationName: "Technocore Task Board v1.1",
+  authors: [{ name: "JDNINJAH2", url: "https://github.com/JDNINJAH2" }],
+  creator: "JDNINJAH2",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
